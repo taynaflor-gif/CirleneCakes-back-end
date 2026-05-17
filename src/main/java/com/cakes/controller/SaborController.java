@@ -2,6 +2,7 @@ package com.cakes.controller;
 
 import com.cakes.domain.Sabor;
 import com.cakes.service.SaborService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ public class SaborController {
     private SaborService saborService;
 
     @PostMapping
-    public ResponseEntity<?> criarSabor(@RequestBody Sabor sabor) {
+    public ResponseEntity<?> criarSabor(@RequestBody @Valid  Sabor sabor) {
         return ResponseEntity.ok(saborService.criarSabor(sabor));
     }
 
@@ -24,13 +25,13 @@ public class SaborController {
     }
 
     @PutMapping
-    public ResponseEntity<?> atualizarSabor(Sabor sabor) {
+    public ResponseEntity<?> atualizarSabor(@RequestBody @Valid Sabor sabor) {
         return ResponseEntity.ok(saborService.atualizarSabor(sabor));
     }
 
     @DeleteMapping("{id}")
     public void deletarSabor(@PathVariable Long id) {
-        saborService.deltarSabor(id);
+        saborService.deletarSabor(id);
     }
 
 

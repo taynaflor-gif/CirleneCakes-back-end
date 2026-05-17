@@ -12,6 +12,6 @@ public interface SaborService {
 
     public Sabor atualizarSabor(Sabor sabor);
 
-    public void deltarSabor(Long id);
+    public void deletarSabor(Long id);
 
 }

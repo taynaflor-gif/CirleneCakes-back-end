@@ -1,16 +1,17 @@
 package com.cakes.service;
 
-import java.util.List;
-
+import com.cakes.controller.dto.ProdutoDto;
 import com.cakes.domain.Produto;
+
+import java.util.List;
 
 public interface ProdutoService {
 	
-	public Produto criarProduto(Produto produto);
+	public Produto criarProduto(ProdutoDto produtoDto);
 
 	public List<Produto> buscarProduto();
 	
-	public Produto atualizarProduto(Produto dados); 
+	public Produto atualizarProduto(ProdutoDto produtoDto);
 	
 	public void deletarProduto(Long id);
 }
