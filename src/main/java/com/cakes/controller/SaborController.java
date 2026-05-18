@@ -1,5 +1,6 @@
 package com.cakes.controller;
 
+import com.cakes.controller.dto.SaborDto;
 import com.cakes.domain.Sabor;
 import com.cakes.service.SaborService;
 import jakarta.validation.Valid;
@@ -15,8 +16,8 @@ public class SaborController {
     private SaborService saborService;
 
     @PostMapping
-    public ResponseEntity<?> criarSabor(@RequestBody @Valid  Sabor sabor) {
-        return ResponseEntity.ok(saborService.criarSabor(sabor));
+    public ResponseEntity<?> criarSabor(@RequestBody @Valid SaborDto saborDto) {
+        return ResponseEntity.ok(saborService.criarSabor(saborDto));
     }
 
     @GetMapping
@@ -25,14 +26,13 @@ public class SaborController {
     }
 
     @PutMapping
-    public ResponseEntity<?> atualizarSabor(@RequestBody @Valid Sabor sabor) {
-        return ResponseEntity.ok(saborService.atualizarSabor(sabor));
+    public ResponseEntity<?> atualizarSabor(@RequestBody @Valid SaborDto saborDto) {
+        return ResponseEntity.ok(saborService.atualizarSabor(saborDto));
     }
 
     @DeleteMapping("{id}")
     public void deletarSabor(@PathVariable Long id) {
         saborService.deletarSabor(id);
     }
-
 
 }

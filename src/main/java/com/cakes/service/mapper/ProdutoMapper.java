@@ -7,6 +7,6 @@ import org.mapstruct.Mapper;
 @Mapper(componentModel = "spring")
 public interface ProdutoMapper {
 
-    Produto produtoToDto(ProdutoDto produtoDto);
+    Produto dtoToProduto(ProdutoDto produtoDto);
 
 }

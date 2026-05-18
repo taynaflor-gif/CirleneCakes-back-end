@@ -10,33 +10,49 @@ import java.util.List;
 
 public class ProdutoDto {
 
-    private Long id;
+    private Long idProduto;
 
     @NotBlank(message = "Obrigatório informar o nome")
-    private String nome_produto;
+    private String nomeProduto;
 
     @NotNull(message = "Obrigatório informar o valor")
-    private BigDecimal valor_produto;
+    private BigDecimal valorProduto;
 
     @NotBlank(message = "Obrigatório informar a unidade de medida")
-    private UnidadeMedida unidade_medida;
+    private UnidadeMedida unidadeMedida;
 
     private List<Sabor> sabores;
 
-    public Long getId() {
-        return id;
+    public Long getIdProduto() {
+        return idProduto;
     }
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setIdProduto(Long idProduto) {
+        this.idProduto = idProduto;
     }
 
-    public String getNome_produto() {
-        return nome_produto;
+    public String getNomeProduto() {
+        return nomeProduto;
     }
 
-    public void setNome_produto(String nome_produto) {
-        this.nome_produto = nome_produto;
+    public void setNomeProduto(String nomeProduto) {
+        this.nomeProduto = nomeProduto;
+    }
+
+    public BigDecimal getValorProduto() {
+        return valorProduto;
+    }
+
+    public void setValorProduto(BigDecimal valorProduto) {
+        this.valorProduto = valorProduto;
+    }
+
+    public UnidadeMedida getUnidadeMedida() {
+        return unidadeMedida;
+    }
+
+    public void setUnidadeMedida(UnidadeMedida unidadeMedida) {
+        this.unidadeMedida = unidadeMedida;
     }
 
     public List<Sabor> getSabores() {
@@ -45,21 +61,5 @@ public class ProdutoDto {
 
     public void setSabores(List<Sabor> sabores) {
         this.sabores = sabores;
-    }
-
-    public UnidadeMedida getUnidade_medida() {
-        return unidade_medida;
-    }
-
-    public void setUnidade_medida(UnidadeMedida unidade_medida) {
-        this.unidade_medida = unidade_medida;
-    }
-
-    public BigDecimal getValor_produto() {
-        return valor_produto;
-    }
-
-    public void setValor_produto(BigDecimal valor_produto) {
-        this.valor_produto = valor_produto;
     }
 }

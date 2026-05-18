@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 @Service
 public class ProdutoServiceImpl implements ProdutoService {
@@ -21,7 +22,7 @@ public class ProdutoServiceImpl implements ProdutoService {
     private ProdutoMapper produtoMapper;
 
     public Produto criarProduto(ProdutoDto produtoDto) {
-        Produto produto = produtoMapper.produtoToDto(produtoDto);
+        Produto produto = produtoMapper.dtoToProduto(produtoDto);
         produtoRepository.save(produto);
         return produto;
     }
@@ -31,19 +32,22 @@ public class ProdutoServiceImpl implements ProdutoService {
     }
 
     public Produto atualizarProduto(ProdutoDto produtoDto) {
-        Produto produto = produtoMapper.produtoToDto(produtoDto);
-        if (produtoRepository.findById(produto.getId_produto()).isEmpty()) {
-            throw new EntityNotFoundException("Produto não existe");
+        if(produtoDto.getIdProduto() == null) {
+            throw new NoSuchElementException("ID do produto é obrigatório para atualização");
         }
+        if (produtoRepository.findById(produtoDto.getIdProduto()).isEmpty()) {
+            throw new NoSuchElementException("Produto não existe");
+        }
+        Produto produto = produtoMapper.dtoToProduto(produtoDto);
         return produtoRepository.save(produto);
     }
 
     public void deletarProduto(Long id) {
         if (id == null) {
-            throw new IllegalArgumentException("É Necessário informar o ID");
+            throw new NoSuchElementException("É Necessário informar o ID");
         }
         if (produtoRepository.findById(id).isEmpty()) {
-            throw new EntityNotFoundException("Produto não existe");
+            throw new NoSuchElementException("Produto não existe");
         }
         produtoRepository.deleteById(id);
     }
