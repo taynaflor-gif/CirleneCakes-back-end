@@ -6,7 +6,7 @@ public enum UnidadeMedida {
 
 	private String unidadeMedida;
 
-	private UnidadeMedida(String unidadeMedida) {
+	UnidadeMedida(String unidadeMedida) {
 		this.unidadeMedida = unidadeMedida;
 	}
 
