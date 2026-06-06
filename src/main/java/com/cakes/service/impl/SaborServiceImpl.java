@@ -4,9 +4,7 @@ import com.cakes.controller.dto.SaborDto;
 import com.cakes.domain.Sabor;
 import com.cakes.repository.SaborRepository;
 import com.cakes.service.SaborService;
-import com.cakes.service.mapper.ProdutoMapper;
 import com.cakes.service.mapper.SaborMapper;
-import jakarta.persistence.EntityNotFoundException;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -34,8 +32,15 @@ public class SaborServiceImpl implements SaborService {
         return saborRepository.findAll();
     }
 
+    public Sabor buscarSabor(Long id) {
+        if (id == null) {
+            throw new NoSuchElementException("É necessario informar o ID");
+        }
+        return saborRepository.findById(id).orElse(null);
+    }
+
     public Sabor atualizarSabor(@NonNull SaborDto saborDto) {
-        if(saborDto.getIdSabor() == null) {
+        if (saborDto.getIdSabor() == null) {
             throw new NoSuchElementException("ID do sabor é obrigatório para atualização");
         }
         if (saborRepository.findById(saborDto.getIdSabor()).isEmpty()) {

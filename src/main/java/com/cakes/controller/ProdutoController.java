@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/produtos")
+@RequestMapping("/produto")
 public class ProdutoController {
 
 	@Autowired
@@ -19,7 +19,7 @@ public class ProdutoController {
 
 	@PostMapping()
 	public ResponseEntity<Produto> criarProdutos(@RequestBody @Valid ProdutoDto produtoDto) {
-		return ResponseEntity.ok(produtoService.criarProduto(produtoDto));
+		return ResponseEntity.ok(produtoService.cadastrarProduto(produtoDto));
 	}
 
 	@GetMapping()

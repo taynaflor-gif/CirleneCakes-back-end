@@ -1,8 +1,8 @@
 package com.cakes.domain;
 
-import java.io.Serializable;
-
 import jakarta.persistence.*;
+
+import java.io.Serializable;
 
 @Entity
 @Table(name = "SABOR")

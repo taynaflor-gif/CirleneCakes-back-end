@@ -7,12 +7,14 @@ import java.util.List;
 
 public interface SaborService {
 
-    public Sabor criarSabor(SaborDto saborDto);
+    Sabor criarSabor(SaborDto saborDto);
 
-    public List<Sabor> listarSabores();
+    List<Sabor> listarSabores();
 
-    public Sabor atualizarSabor(SaborDto saborDto);
+    Sabor buscarSabor(Long id);
 
-    public void deletarSabor(Long id);
+    Sabor atualizarSabor(SaborDto saborDto);
+
+    void deletarSabor(Long id);
 
 }

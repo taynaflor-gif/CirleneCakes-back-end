@@ -1,7 +1,6 @@
 package com.cakes.controller;
 
 import com.cakes.controller.dto.SaborDto;
-import com.cakes.domain.Sabor;
 import com.cakes.service.SaborService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/sabores")
+@RequestMapping("/sabor")
 public class SaborController {
 
     @Autowired

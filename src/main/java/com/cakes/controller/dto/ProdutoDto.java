@@ -1,6 +1,5 @@
 package com.cakes.controller.dto;
 
-import com.cakes.domain.Sabor;
 import com.cakes.domain.enums.UnidadeMedida;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -19,9 +18,9 @@ public class ProdutoDto {
     private BigDecimal valorProduto;
 
     @NotBlank(message = "Obrigatório informar a unidade de medida")
-    private UnidadeMedida unidadeMedida;
+    private String unidadeMedida;
 
-    private List<Sabor> sabores;
+    private List<SaborProdutoDto> sabores;
 
     public Long getIdProduto() {
         return idProduto;
@@ -47,19 +46,20 @@ public class ProdutoDto {
         this.valorProduto = valorProduto;
     }
 
-    public UnidadeMedida getUnidadeMedida() {
+    public String getUnidadeMedida() {
         return unidadeMedida;
     }
 
-    public void setUnidadeMedida(UnidadeMedida unidadeMedida) {
+    public void setUnidadeMedida(String unidadeMedida) {
         this.unidadeMedida = unidadeMedida;
     }
 
-    public List<Sabor> getSabores() {
+    public List<SaborProdutoDto> getSabores() {
         return sabores;
     }
 
-    public void setSabores(List<Sabor> sabores) {
+    public void setSabores(List<SaborProdutoDto> sabores) {
         this.sabores = sabores;
     }
+
 }
